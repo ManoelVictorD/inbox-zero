@@ -8,7 +8,7 @@ updates:
       time: "07:00"
     open-pull-requests-limit: 5
     cooldown:
-      default-days: 5
+      default-days: 7
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -17,4 +17,4 @@ updates:
       time: "07:00"
     open-pull-requests-limit: 5
     cooldown:
-      default-days: 5
+      default-days: 7
