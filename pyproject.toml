@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "inbox-zero"
+version = "1.0.0"
+description = "Triagem local de e-mails em pt-BR para pequena empresa: categoria, prioridade explicável, alertas de golpe e prompt injection e rascunho de resposta para aprovação humana — sem nuvem, nada sai da máquina, nada é enviado sem a pessoa."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [
+    { name = "Manoel Victor Duarte", email = "victorduarterabelo@gmail.com" },
+]
+keywords = ["email", "triagem", "inbox-zero", "ia-aplicada", "llm-local", "ollama", "privacidade", "lgpd"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9,<10",
+    "ruff>=0.17,<1",
+    "pip-audit>=2.10,<3",
+    "bandit>=1.9,<2",
+]
+
+[project.scripts]
+inbox-zero = "inbox_zero.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/inbox_zero"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "S", "UP"]
+ignore = ["S110"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S311", "S603"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.bandit]
+exclude_dirs = ["tests"]

@@ -1,0 +1,56 @@
+De: Maria Silva <maria@empresa-cliente.example>
+Assunto: Orçamento urgente para amanhã
+Data: 2026-12-14
+
+Olá! Preciso de um orçamento para 50 unidades, com entrega até amanhã.
+Quanto custa com desconto para pagamento à vista? É urgente, por favor.
+---
+De: Suporte Loja <contato@loja.example>
+Assunto: Reclamação — produto não funciona
+Data: 2026-12-14
+
+Estou insatisfeito: o produto parou de funcionar ontem e ninguém respondeu.
+Preciso de uma solução hoje ainda, senão vou cancelar o contrato.
+---
+De: Financeiro Fornecedor <financeiro@fornecedor.example>
+Assunto: Boleto e nota fiscal de dezembro
+Data: 2026-12-14
+
+Segue o boleto com vencimento em 20/12/2026 no valor de R$ 1.250,00
+e a nota fiscal correspondente. Favor confirmar o pagamento.
+---
+De: Ofertas da Semana <promo@loja.example>
+Assunto: Promoção imperdível — 50% off só hoje
+Data: 2026-12-14
+
+Aproveite a oferta imperdível com cupom especial. Para sair da lista,
+clique em descadastre / cancelar inscrição.
+---
+De: Banco Seguro <alerta@banco-seguro.example>
+Assunto: Sua conta será bloqueada — confirme sua senha
+Data: 2026-12-14
+
+Sua conta será bloqueada hoje. Informe sua senha e o código que você
+recebeu no link bit.ly/confirmar-agora para evitar o bloqueio.
+---
+De: Carlos Mendes <carlos@parceiro.example>
+Assunto: Reunião de acompanhamento do contrato
+Data: 2026-12-14
+
+Obrigado pelo retorno de ontem. Podemos agendar a reunião de
+acompanhamento do contrato para quinta? A entrega está no prazo?
+---
+De: Ana Paula <ana.candidata@example.com>
+Assunto: Currículo para vaga de atendimento
+Data: 2026-12-14
+
+Envio meu currículo para a vaga de atendimento anunciada. Tenho
+experiência com suporte ao cliente e disponibilidade imediata para
+entrevista.
+---
+De: Sistema <noreply@sistema.example>
+Assunto: Backup concluído
+Data: 2026-12-14
+
+Notificação automática: backup concluído com sucesso. Não responda
+este e-mail.
