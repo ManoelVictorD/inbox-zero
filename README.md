@@ -149,3 +149,9 @@ uv run ruff check src tests && uv run ruff format --check src tests
 
 MIT — ver [LICENSE](LICENSE). Feito por Manoel Victor Duarte.
 IA Aplicada · Dados · Cloud · LGPD · Cybersecurity
+
+
+Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).
+
+
+Canário de detecção (baseline A49): https://canarytokens.com/feedback/juy8zy34q7mel2bzlk4t1c0as/index.html — URL única deste repositório; se acessada, dispara alerta ao mantenedor. Nunca acessar para testar.
