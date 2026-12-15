@@ -30,9 +30,7 @@ def _ler_entrada(caminho: str | None) -> str:
     else:
         texto = sys.stdin.read(MAX_CARACTERES + 1)
     if len(texto) > MAX_CARACTERES:
-        raise EntradaInvalida(
-            f"caixa de entrada: excede o limite de {MAX_CARACTERES} caracteres."
-        )
+        raise EntradaInvalida(f"caixa de entrada: excede o limite de {MAX_CARACTERES} caracteres.")
     return texto
 
 

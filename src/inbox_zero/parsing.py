@@ -60,12 +60,8 @@ def _de_json(texto: str) -> list[Email]:
         anexos = item.get("anexos") or item.get("attachments") or []
         if isinstance(anexos, str):
             anexos = [a.strip() for a in anexos.split(",")]
-        if not isinstance(anexos, list) or not all(
-            isinstance(a, str) for a in anexos
-        ):
-            raise EntradaInvalida(
-                "JSON: 'anexos' deve ser texto ou lista de textos."
-            )
+        if not isinstance(anexos, list) or not all(isinstance(a, str) for a in anexos):
+            raise EntradaInvalida("JSON: 'anexos' deve ser texto ou lista de textos.")
         for campo in ("remetente", "from", "assunto", "subject", "corpo", "body", "data", "date"):
             valor = item.get(campo)
             if valor is not None and not isinstance(valor, str):

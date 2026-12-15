@@ -124,6 +124,7 @@ def test_cli_erro_entrada(tmp_path):
     arquivo.write_text("", encoding="utf-8")
     assert main(["triar", str(arquivo)]) == 2
 
+
 # Regressão auditoria quíntupla 15/12/2026 (A9/A10)
 
 
@@ -138,10 +139,13 @@ def test_campo_nao_texto_recusa_sem_traceback():
 
 
 def test_json_acima_do_limite_recusa_sem_truncar():
-    caixa = "[" + ",".join(
-        '{"remetente": "a@b.c", "assunto": "x", "corpo": "y"}'
-        for _ in range(MAX_EMAILS + 1)
-    ) + "]"
+    caixa = (
+        "["
+        + ",".join(
+            '{"remetente": "a@b.c", "assunto": "x", "corpo": "y"}' for _ in range(MAX_EMAILS + 1)
+        )
+        + "]"
+    )
     with pytest.raises(EntradaInvalida):
         ler_emails(caixa)
 
