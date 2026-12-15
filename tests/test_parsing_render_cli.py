@@ -4,11 +4,11 @@ from pathlib import Path
 import pytest
 
 from inbox_zero.avaliacao import avaliar
-from inbox_zero.cli import main
+from inbox_zero.cli import _ler_entrada, main
 from inbox_zero.parsing import ler_emails
 from inbox_zero.render import para_html, para_json, para_markdown
 from inbox_zero.triagem import triar_caixa
-from inbox_zero.validacao import EntradaInvalida
+from inbox_zero.validacao import MAX_CARACTERES, MAX_EMAILS, EntradaInvalida
 
 RAIZ = Path(__file__).resolve().parents[1]
 
@@ -125,21 +125,16 @@ def test_cli_erro_entrada(tmp_path):
     assert main(["triar", str(arquivo)]) == 2
 
 # Regressão auditoria quíntupla 15/12/2026 (A9/A10)
-import pytest as _pytest
-
-from inbox_zero.cli import _ler_entrada
-from inbox_zero.parsing import ler_emails as _ler
-from inbox_zero.validacao import MAX_CARACTERES, MAX_EMAILS, EntradaInvalida
 
 
 def test_anexos_nao_lista_recusa_sem_traceback():
-    with _pytest.raises(EntradaInvalida):
-        _ler('[{"remetente": "a@b.c", "assunto": "x", "corpo": "y", "anexos": 123}]')
+    with pytest.raises(EntradaInvalida):
+        ler_emails('[{"remetente": "a@b.c", "assunto": "x", "corpo": "y", "anexos": 123}]')
 
 
 def test_campo_nao_texto_recusa_sem_traceback():
-    with _pytest.raises(EntradaInvalida):
-        _ler('[{"remetente": 42, "assunto": "x", "corpo": "y"}]')
+    with pytest.raises(EntradaInvalida):
+        ler_emails('[{"remetente": 42, "assunto": "x", "corpo": "y"}]')
 
 
 def test_json_acima_do_limite_recusa_sem_truncar():
@@ -147,12 +142,12 @@ def test_json_acima_do_limite_recusa_sem_truncar():
         '{"remetente": "a@b.c", "assunto": "x", "corpo": "y"}'
         for _ in range(MAX_EMAILS + 1)
     ) + "]"
-    with _pytest.raises(EntradaInvalida):
-        _ler(caixa)
+    with pytest.raises(EntradaInvalida):
+        ler_emails(caixa)
 
 
 def test_ler_entrada_recusa_acima_do_teto(tmp_path):
     grande = tmp_path / "grande.txt"
     grande.write_text("x" * (MAX_CARACTERES + 1), encoding="utf-8")
-    with _pytest.raises(EntradaInvalida):
+    with pytest.raises(EntradaInvalida):
         _ler_entrada(str(grande))
