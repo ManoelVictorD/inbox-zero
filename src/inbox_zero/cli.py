@@ -17,13 +17,23 @@ from .parsing import ler_emails
 from .prompt_llm import montar_prompt
 from .render import para_html, para_json, para_markdown
 from .triagem import triar_caixa
-from .validacao import EntradaInvalida
+from .validacao import MAX_CARACTERES, EntradaInvalida
 
 
 def _ler_entrada(caminho: str | None) -> str:
+    # Teto ANTES de materializar (auditoria 15/12/2026, A9/A10): lê no
+    # máximo MAX_CARACTERES+1; acima disso recusa sem carregar o todo
+    # na memória. O limite fino continua em validar_texto.
     if caminho and caminho != "-":
-        return Path(caminho).read_text(encoding="utf-8", errors="strict")
-    return sys.stdin.read()
+        with Path(caminho).open(encoding="utf-8", errors="strict") as fh:
+            texto = fh.read(MAX_CARACTERES + 1)
+    else:
+        texto = sys.stdin.read(MAX_CARACTERES + 1)
+    if len(texto) > MAX_CARACTERES:
+        raise EntradaInvalida(
+            f"caixa de entrada: excede o limite de {MAX_CARACTERES} caracteres."
+        )
+    return texto
 
 
 def main(argv: list[str] | None = None) -> int:

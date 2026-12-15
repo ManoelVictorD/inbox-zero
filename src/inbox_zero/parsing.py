@@ -51,13 +51,25 @@ def _de_json(texto: str) -> list[Email]:
         dados = dados.get("emails", [dados])
     if not isinstance(dados, list) or not dados:
         raise EntradaInvalida("JSON: esperado uma lista de e-mails não vazia.")
+    if len(dados) > MAX_EMAILS:
+        raise EntradaInvalida(f"Limite de {MAX_EMAILS} e-mails por triagem.")
     emails = []
-    for item in dados[:MAX_EMAILS]:
+    for item in dados:
         if not isinstance(item, dict):
             raise EntradaInvalida("JSON: cada e-mail deve ser um objeto.")
         anexos = item.get("anexos") or item.get("attachments") or []
         if isinstance(anexos, str):
             anexos = [a.strip() for a in anexos.split(",")]
+        if not isinstance(anexos, list) or not all(
+            isinstance(a, str) for a in anexos
+        ):
+            raise EntradaInvalida(
+                "JSON: 'anexos' deve ser texto ou lista de textos."
+            )
+        for campo in ("remetente", "from", "assunto", "subject", "corpo", "body", "data", "date"):
+            valor = item.get(campo)
+            if valor is not None and not isinstance(valor, str):
+                raise EntradaInvalida(f"JSON: campo '{campo}' deve ser texto.")
         emails.append(
             _email(
                 item.get("remetente") or item.get("from") or "",

@@ -68,7 +68,7 @@ e newsletter nem rascunho ganham: ganham o aviso de não responder.
 3. Revise o rascunho, marque a aprovação e copie — ou baixe o
    relatório em Markdown/JSON.
 
-### No terminal (Python 3.12+)
+### No terminal (Python ≥3.12.16)
 
 ```bash
 pip install .            # ou: uv sync --extra dev
@@ -144,6 +144,11 @@ uv sync --extra dev
 uv run pytest
 uv run ruff check src tests && uv run ruff format --check src tests
 ```
+
+## Próximos passos
+
+- E2E/UI e acessibilidade automatizada da demo (gaps A65, dono Pôti, prazo 2026-12-21).
+- Benchmark de performance medido ou manutenção do GAP nomeado na matriz (A65).
 
 ## Licença
 

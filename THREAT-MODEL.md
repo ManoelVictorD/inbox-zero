@@ -123,3 +123,7 @@ superfície inexistente — probabilidade baixa nunca exclui ameaça.
 
 
 Canário de detecção (baseline A49): https://canarytokens.com/feedback/juy8zy34q7mel2bzlk4t1c0as/index.html — URL única deste repositório; se acessada, dispara alerta ao mantenedor. Nunca acessar para testar.
+
+## GAP A15 — branch protection (15/12/2026)
+
+Auditoria quíntupla 15/12/2026: a proteção remota exige só 1 check (`Testes (pytest)`), sem os jobs de segurança do CI. Correção é configuração remota do repositório (acrescentar os contexts de segurança aos required checks, sem exigir PR); até a re-verificação remota, A15 **não** é declarado conforme. Dono: Pôti (configuração) com verificação do coordenador.
