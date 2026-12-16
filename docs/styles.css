@@ -99,3 +99,10 @@ button.secundario { background: var(--menta-2); color: var(--esmeralda); border:
 footer { padding: 0 clamp(1rem, 4vw, 3rem) 2rem; color: var(--grafite-suave); font-size: .9rem; }
 footer a { color: var(--esmeralda-2); }
 .rodape-pilares { font-weight: 600; color: var(--esmeralda); }
+
+/* Personalidade onda 2 (16/12/2026): envelope postal — quebra o esqueleto gêmeo dos MCPs. */
+
+body{background:#e8f0ea} h1{letter-spacing:-.02em}
+header,.topo{border-bottom:10px solid;border-image:repeating-linear-gradient(45deg,#b91c1c 0 14px,#fff 14px 28px,#1d4ed8 28px 42px,#fff 42px 56px) 10}
+section,.cartao{border-radius:6px}
+button{border-radius:6px}
