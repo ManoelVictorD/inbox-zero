@@ -130,6 +130,7 @@ def test_deterministico():
     e = email("Orçamento", "Quanto custa até amanhã?")
     assert triar_email(e).para_dict() == triar_email(e).para_dict()
 
+
 # Elevação onda 9: teste que mata o mutante dirigido de muitos links.
 def test_muitos_links_gera_alerta_de_seguranca():
     corpo = "Veja " + " ".join(f"https://exemplo{i}.com" for i in range(6))
