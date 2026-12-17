@@ -1,0 +1,28 @@
+{
+  "dir": "docs",
+  "base": "/",
+  "toolsDir": "tools-elevacao",
+  "entry": "index.html",
+  "baselineDir": "tests/visual-baselines",
+  "maxDiffRatio": 0.045,
+  "settleMs": 900,
+  "esperarTexto": "Sua caixa de entrada",
+  "estados": {
+    "bloquear": [
+      "app\\.js"
+    ],
+    "vazio": {
+      "acoes": [],
+      "esperarTexto": "Nenhum e-mail triado ainda"
+    },
+    "erro": {
+      "acoes": [
+        {
+          "clicar": "#botao-triar"
+        }
+      ],
+      "esperarTexto": "Erro: cole os e-mails"
+    }
+  },
+  "nota": "fechamento 17/12/2026: baselines 1440/768/390 conferidas visualmente; teto diff 4,5% cross-env; axe critical/serious e console-zero reprovam"
+}

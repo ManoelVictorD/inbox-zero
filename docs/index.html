@@ -20,7 +20,7 @@
   <div class="selo-estado">100% local · connect-src 'none'</div>
 </header>
 
-<main>
+<main aria-busy="true"><div class="estado-carregando" data-estado="carregando" role="status" aria-live="polite" aria-busy="true"><span class="estado-carregando-spinner" aria-hidden="true"></span><span>Carregando a fila de decisão…</span><span class="estado-carregando-barra" aria-hidden="true"></span></div>
   <section class="coluna" aria-labelledby="titulo-entrada">
     <h2 id="titulo-entrada">1 · Sua caixa de entrada</h2>
     <label class="rotulo" for="caixa">E-mails colados (blocos separados por uma linha ---, com De: / Assunto:)</label>
@@ -30,7 +30,7 @@
       <button id="botao-exemplo" type="button" class="secundario">Carregar caixa fictícia</button>
     </div>
     <p class="nota" id="nota-entrada" role="status"></p>
-    <div class="estatisticas" id="estatisticas" aria-label="Resumo da triagem"></div>
+    <div class="estatisticas" id="estatisticas" role="group" aria-label="Resumo da triagem"></div>
     <p class="explicacao">Como a triagem lê: categorias do dia a dia da pequena empresa (orçamento, suporte, financeiro, cliente, fornecedor, candidatura, newsletter, notificação), urgência e prazo mencionados, valor em R$, perguntas aguardando resposta — e dois alertas que importam: <strong>golpe/phishing</strong> e <strong>instrução embutida no e-mail</strong> (prompt injection), que é tratada como dado e ignorada como comando. Cada ponto de prioridade mostra o porquê.</p>
   </section>
 

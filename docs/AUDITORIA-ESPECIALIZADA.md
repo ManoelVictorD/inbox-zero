@@ -36,3 +36,15 @@ parecidos e diferenciação em `docs/DESIGN.md`.
 | AUD-01 Design/personalidade | PASSA | Motivo próprio (envelope postal) na folha de contato 04; vizinhos nomeados em `docs/DESIGN.md` com diferenciação de motivo/composição/cabeçalho; sem hero gradiente genérico nem emoji-iconografia como estrutura. |
 | AUD-03 UX/responsivo | PASSA | Roteiro nos 3 viewports (carga, foco de teclado, rolagem e retorno): desktop: HTTP 200, 11 elementos interativos, foco de teclado em BUTTON:Triar caixa, overflow 0px, erros de console 0; tablet: HTTP 200, 11 elementos interativos, foco de teclado em BUTTON:Triar caixa, overflow 0px, erros de console 0; mobile: HTTP 200, 11 elementos interativos, foco de teclado em BUTTON:Triar caixa, overflow 0px, erros de console 0. Captura pós-correção: desktop: overflow 0px, erros de console 0; tablet: overflow 0px, erros de console 0; mobile: overflow 0px, erros de console 0. |
 | AUD-08 Arsenal aplicado | PASSA | Cadeia referência→decisão→evidência em `docs/DESIGN.md` (baseline A92–A106, WCAG 2.2 AA, material do domínio; dashboard genérico rejeitado com motivo). |
+
+## Matriz de cobertura e estudo aplicado — fechamento 17/12/2026 (A107–A109)
+
+| Item | Contemplado | Inserido agora |
+|---|---|---|
+| Design/QA visual 3 viewports (1440/768/390), axe critical/serious, console-zero, regressão visual com baseline versionada | identidade e personalidade do domínio preservadas | `scripts/qa-visual.mjs` + job `qa-visual` no CI reprovando overflow/axe/console/diff; screenshots olhados desktop/tablet/mobile |
+| Estados carregando/vazio/erro | vazio/erro do domínio onde já existiam | skeleton carregando real (role=status) + vazio/erro com próxima ação/recuperação, exercitados no navegador pelo qa-visual |
+| Higiene de código (A107) | ruff lint+format + mypy no CI, sem monolito >800 | TODO órfão e monolito >800 conferidos nesta passada (nenhum sem dono/justificativa) |
+| Testes antecipatórios (A109) | suíte existente preservada | metamórfico (urgência extra nunca reduz prioridade), golden (golpe clássico = suspeito) e prompt injection (instrução no e-mail detectada e ignorada) em tests/test_antecipatorios.py |
+
+Cadeia referência→decisão→evidência: referência — arsenal IA Aplicada (prompt injection tratado como dado, aprovação humana) + arsenal UI/UX (a11yproject); decisão — envelope airmail/fila de decisão preservados; skeleton de boot, vazio da fila e erro de caixa vazia com foco; typecheck mypy inserido; evidência — qa-visual 3 viewports (axe, overflow, console-zero, estados), screenshots olhados, baselines tests/visual-baselines/, mypy.
+- **Arsenal 17/12 (345→374):** arquétipo envelope airmail + filtro anti-slop (mocasus/unprompted), token como fonte única (style-dictionary/terrazzo DTCG), tipografia com prova visual (ubuwaits/beautiful-web-type); memória como grafo (getzep/graphiti) e RAG (HKUDS/LightRAG) avaliados e N/A aqui — triagem é regra local sem memória/RAG por desenho (nada sai da máquina). Watchlist sem licença não usada.

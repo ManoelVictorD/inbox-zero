@@ -163,7 +163,9 @@ function renderizarFila() {
   fila.replaceChildren();
   const lista = visiveis();
   if (!lista.length) {
-    fila.appendChild(elemento("p", "explicacao", triagens.length ? "Nenhum e-mail neste filtro." : "A fila aparece aqui depois da triagem."));
+    const vazio = elemento("p", "explicacao", triagens.length ? "Nenhum e-mail neste filtro. Limpe o filtro ou a busca para ver a fila inteira." : "Nenhum e-mail triado ainda. Cole os e-mails ou carregue a caixa fictícia e clique em Triar caixa.");
+    vazio.dataset.estado = "vazio";
+    fila.appendChild(vazio);
     return;
   }
   for (const t of lista) {
@@ -200,9 +202,14 @@ function selecionar(t) {
 function triarCaixa() {
   const texto = $("caixa").value.trim();
   if (!texto) {
-    $("nota-entrada").textContent = "Cole os e-mails ou carregue a caixa fictícia para começar.";
+    const nota = $("nota-entrada");
+    nota.textContent = "Erro: cole os e-mails ou carregue a caixa fictícia antes de triar.";
+    nota.dataset.estado = "erro";
+    nota.setAttribute("role", "alert");
+    $("caixa").focus();
     return;
   }
+  delete $("nota-entrada").dataset.estado;
   const ordem = { urgente: 0, alta: 1, normal: 2, baixa: 3 };
   triagens = lerCaixa(texto).map(triar)
     .sort((a, b) => ordem[a.prioridade] - ordem[b.prioridade] || b.pontos - a.pontos);
@@ -265,3 +272,5 @@ $("botao-json").addEventListener("click", () => {
   $("nota-exportar").textContent = "JSON baixado (rascunhos marcados como não aprovados).";
 });
 renderizarFila();
+document.querySelector('[data-estado="carregando"]')?.remove();
+document.querySelector("main")?.removeAttribute("aria-busy");

@@ -368,7 +368,8 @@ def _categoria(texto: str, alertas: list[str]) -> tuple[str, list[Sinal]]:
     # Golpe provável vence qualquer outra leitura: não se responde a golpe.
     if len(alertas) >= 2:
         return "suspeito", [Sinal("golpe", "Dois ou mais sinais de golpe/phishing", 0)]
-    melhor, melhor_sinais = "outro", []
+    melhor: str = "outro"
+    melhor_sinais: list[str] = []
     for categoria, termos in _CATEGORIAS:
         achados = _contar(texto, termos)
         if len(achados) > len(melhor_sinais):
