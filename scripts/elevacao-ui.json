@@ -5,7 +5,7 @@
   "entry": "index.html",
   "baseline": "tests/visual-regression/baseline.png",
   "budgetBytes": 34000,
-  "budgetMs": 20000,
+  "budgetMs": 5000,
   "maxDiffRatio": 0.02,
   "axeMaxGraves": 0,
   "nota": "medido na elevação onda 9 (16/12/2026): 27296 bytes transferidos no load; budget 34000 = medido/dist com margem de 15% registrada (ratchet A81/A86); estouro reprova o CI. Axe graves medidos: 1 (teto ratchet; correção visual aguarda liberação da pausa de design de 16/12 10:26). Fechamento 17/12/2026: axe graves 0 medido (correção de contraste/aria), teto ratchet apertado para 0; baseline regenerada com revisão visual."
