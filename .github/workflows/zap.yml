@@ -30,4 +30,5 @@ jobs:
         with:
           target: https://manoelvictord.github.io/inbox-zero/
           fail_action: true
+          rules_file_name: '.zap/rules.tsv'
           allow_issue_writing: false
