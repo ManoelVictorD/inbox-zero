@@ -8,6 +8,10 @@
 **Demo ao vivo:** https://manoelvictord.github.io/inbox-zero/
 (roda inteira no seu navegador; a CSP da página impõe `connect-src 'none'`)
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-baselines/desktop.png)
+
 ## A dor
 
 Quem toca uma pequena empresa é, ao mesmo tempo, vendas, suporte,
