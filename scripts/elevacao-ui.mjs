@@ -10,7 +10,7 @@
 // régua só sobe com revisão registrada — ratchet A81).
 import { execSync } from "node:child_process";
 import { createServer } from "node:http";
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { closeSync, constants, existsSync, fstatSync, mkdirSync, openSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,13 +25,23 @@ const { chromium } = requireTools("playwright-core");
 const { PNG } = requireTools("pngjs");
 const base = opt("--base", cfg.base || "/");
 const baselinePath = join(raiz, cfg.baseline || "tests/visual-regression/baseline.png");
+// Leitura sem race de caminho (alerta CodeQL js/file-system-race):
+// abre uma vez com O_NOFOLLOW, confere o tipo pelo descritor e lê do
+// mesmo fd; nenhuma checagem existsSync/statSync antes do uso.
+function lerArquivoSeguro(caminho) {
+  let fd;
+  try { fd = openSync(caminho, constants.O_RDONLY | constants.O_NOFOLLOW); }
+  catch { return null; }
+  try { return fstatSync(fd).isFile() ? readFileSync(fd) : null; }
+  finally { closeSync(fd); }
+}
 
 let servidor = null;
 let url = opt("--url", null);
 if (!url) {
   const dir = join(raiz, opt("--dir", cfg.dir || "dist"));
   const entry = cfg.entry || "index.html";
-  if (!existsSync(join(dir, entry))) {
+  if (lerArquivoSeguro(join(dir, entry)) === null) {
     console.error(`ERRO: ${dir}/${entry} não existe (rode o build antes).`);
     process.exit(2);
   }
@@ -41,14 +51,15 @@ if (!url) {
     if (base !== "/" && caminho.startsWith(base)) caminho = "/" + caminho.slice(base.length);
     if (caminho === "/") caminho = "/" + entry;
     const arquivo = normalize(join(dir, caminho));
-    if (!arquivo.startsWith(dir) || !existsSync(arquivo) || !statSync(arquivo).isFile()) {
+    const conteudo = arquivo.startsWith(dir) ? lerArquivoSeguro(arquivo) : null;
+    if (conteudo === null) {
       if (extname(caminho) && extname(caminho) !== ".html") { res.writeHead(404); res.end(); return; }
       res.writeHead(200, { "content-type": "text/html" });
-      res.end(readFileSync(join(dir, entry)));
+      res.end(lerArquivoSeguro(join(dir, entry)) ?? "");
       return;
     }
     res.writeHead(200, { "content-type": tipos[extname(arquivo)] ?? "application/octet-stream" });
-    res.end(readFileSync(arquivo));
+    res.end(conteudo);
   });
   await new Promise((r) => servidor.listen(0, "127.0.0.1", r));
   url = `http://127.0.0.1:${servidor.address().port}${base}`;

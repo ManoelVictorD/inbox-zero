@@ -117,7 +117,12 @@ function triar(email) {
 }
 function rascunhoDe(t) {
   if (SEM_RESPOSTA.includes(t.categoria)) return "";
-  const nomeBruto = t.email.remetente.replace(/<[^>]*>/g, "").trim();
+  // Sem sanitização multicaractere incompleta (alerta CodeQL
+  // js/incomplete-multi-character-sanitization #20): remover trechos
+  // entre < e > pode remontar um <script a partir de pedaços. O nome
+  // de exibição dispensa o endereço, então cortamos no primeiro < e
+  // removemos qualquer < ou > restante, caractere a caractere.
+  const nomeBruto = t.email.remetente.split("<")[0].replace(/[<>]/g, "").trim();
   const primeiro = nomeBruto && !nomeBruto.includes("@") ? nomeBruto.split(/\s+/)[0] : "";
   const saudacao = primeiro ? "Olá, " + primeiro + ", tudo bem?" : "Olá, tudo bem?";
   return saudacao + "\n\n" + (MODELOS[t.categoria] || MODELOS.outro) + "\n\nAtenciosamente,\n[seu nome]";

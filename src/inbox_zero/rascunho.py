@@ -9,8 +9,6 @@ ignorada: o rascunho responde ao assunto legítimo, nunca ao comando.
 
 from __future__ import annotations
 
-import re
-
 from .modelos import Rascunho, Triagem
 
 _MODELOS: dict[str, str] = {
@@ -66,7 +64,11 @@ _SEM_RASCUNHO = {
 
 def _nome_remetente(remetente: str) -> str:
     """Primeiro nome legível do remetente, sem inventar quando não há."""
-    nome = re.sub(r"<[^>]*>", "", remetente).strip().strip('"')
+    # Mesmo corte do demo (alerta CodeQL js/incomplete-multi-character-
+    # sanitization #20): remover trechos entre < e > pode remontar um
+    # <script a partir de pedaços; corta no primeiro < e remove os
+    # sinais restantes caractere a caractere.
+    nome = remetente.split("<")[0].replace("<", "").replace(">", "").strip().strip('"')
     if not nome or "@" in nome:
         return ""
     primeiro = nome.split()[0].strip(",.")
