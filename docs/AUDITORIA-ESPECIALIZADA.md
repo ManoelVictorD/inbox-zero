@@ -48,3 +48,9 @@ parecidos e diferenciação em `docs/DESIGN.md`.
 
 Cadeia referência→decisão→evidência: referência — arsenal IA Aplicada (prompt injection tratado como dado, aprovação humana) + arsenal UI/UX (a11yproject); decisão — envelope airmail/fila de decisão preservados; skeleton de boot, vazio da fila e erro de caixa vazia com foco; typecheck mypy inserido; evidência — qa-visual 3 viewports (axe, overflow, console-zero, estados), screenshots olhados, baselines tests/visual-baselines/, mypy.
 - **Arsenal 17/12 (345→374):** arquétipo envelope airmail + filtro anti-slop (mocasus/unprompted), token como fonte única (style-dictionary/terrazzo DTCG), tipografia com prova visual (ubuwaits/beautiful-web-type); memória como grafo (getzep/graphiti) e RAG (HKUDS/LightRAG) avaliados e N/A aqui — triagem é regra local sem memória/RAG por desenho (nada sai da máquina). Watchlist sem licença não usada.
+
+## Onda G4 2026-12-19 — classes novas (wf-codeql-linguagens)
+
+- Causa/correcao: matriz CodeQL javascript-typescript+python em .github/workflows/codeql.yml (category /language:${{ matrix.language }}, build-mode none, security-extended).
+- Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
+- AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
