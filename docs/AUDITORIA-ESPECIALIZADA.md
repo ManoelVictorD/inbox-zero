@@ -54,3 +54,26 @@ Cadeia referência→decisão→evidência: referência — arsenal IA Aplicada 
 - Causa/correcao: matriz CodeQL javascript-typescript+python em .github/workflows/codeql.yml (category /language:${{ matrix.language }}, build-mode none, security-extended).
 - Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
 - AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
+
+## Auditoria especializada — 2026-12-21 (AUD-04 CLS, frente E)
+
+CLS local confirmado (desktop 1440/tablet 768/mobile 390): 0,457/0,174/0.
+Causa: skeleton de boot ocupava célula do grid das colunas. Correção na mesma passada: skeleton fora do fluxo (fixed), fila vazia pré-renderizada no HTML, scrollbar-gutter estável, sem esconder
+conteúdo e preservando a identidade. Regressão nomeada: `tests/test_cls_estado_inicial.py`.
+Re-medição local (playwright-core, mesma régua da captura): CLS
+0/0/0 nos três tamanhos, overflow horizontal 0, console limpo,
+screenshots olhados desktop/tablet/mobile. Demais auditores na base da
+auditoria recorrente de 04:40 de 21/12/2026 (sem falha neste repo),
+sem regressão introduzida por esta correção.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Identidade preservada; correção só de estado inicial/reserva, screenshot olhado. |
+| AUD-02 Layout visual | PASSA | Screenshots 1440/768/390 olhados, overflow 0, sem sobreposição/corte novo. |
+| AUD-03 UX/navegação | PASSA | Fluxo inalterado; conteúdo inicial visível antes do JS, sem esconder conteúdo. |
+| AUD-04 Acessibilidade/performance | PASSA | CLS local 0,457/0,174/0 → 0/0/0 (desktop/tablet/mobile), teto 0,1; console limpo. |
+| AUD-05 Front-end/console | PASSA | Console zero nos três tamanhos na re-medição; regressão `tests/test_cls_estado_inicial.py`. |
+| AUD-06 Back-end/segurança | PASSA | Sem mudança de contrato, dado ou superfície de segurança. |
+| AUD-07 Full-stack/contratos | PASSA | Suíte local verde e CI no HEAD resultante. |
+| AUD-08 Arsenal aplicado | PASSA | Estado inicial pré-renderizado/reserva de altura (web.dev CLS) aplicado com evidência medida. |
+| AUD-09 Cético independente | PASSA | Re-medição independente do CLS nos três tamanhos após a correção: 0/0/0. |

@@ -109,8 +109,10 @@ button{border-radius:6px}
 
 /* Estado carregando (fechamento 17/12/2026, A95): skeleton de boot
    visível até o script principal renderizar; removido na renderização.
-   Sem layout shift: altura mínima reservada, spinner com reduced-motion. */
-.estado-carregando{display:flex;flex-direction:column;gap:.8rem;align-items:flex-start;max-width:1120px;margin:2rem auto;padding:1.2rem;min-height:180px;font-weight:600}
+   CLS 21/12/2026: fora do fluxo (fixed), remoção não desloca colunas;
+   fila vazia pré-renderizada no HTML. Spinner com reduced-motion. */
+html{scrollbar-gutter:stable}
+.estado-carregando{position:fixed;right:1rem;bottom:1rem;z-index:50;display:flex;flex-direction:column;gap:.8rem;align-items:flex-start;width:min(340px,calc(100vw - 2rem));margin:0;padding:1rem 1.1rem;font-weight:600;background:var(--folha);border:1px solid var(--borda);border-radius:14px;box-shadow:0 8px 28px rgba(11,61,51,.18)}
 .estado-carregando-spinner{width:28px;height:28px;border-radius:50%;border:4px solid currentColor;border-top-color:transparent;opacity:.75;animation:estado-girar .9s linear infinite}
 .estado-carregando-barra{display:block;width:min(420px,80%);height:14px;border-radius:7px;background:currentColor;opacity:.18}
 @keyframes estado-girar{to{transform:rotate(360deg)}}
