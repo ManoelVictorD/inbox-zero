@@ -1,0 +1,35 @@
+{
+ "repo": "inbox-zero",
+ "html": "docs/index.html",
+ "lang": "lang=\"pt-BR\"",
+ "ids": [
+  "aprovado",
+  "botao-copiar",
+  "botao-exemplo",
+  "botao-json",
+  "botao-md",
+  "botao-triar",
+  "busca",
+  "caixa",
+  "conteudo",
+  "detalhe",
+  "estatisticas",
+  "fila",
+  "filtro",
+  "nota-entrada",
+  "nota-exportar",
+  "nota-rascunho",
+  "rascunho",
+  "titulo-detalhe",
+  "titulo-entrada",
+  "titulo-fila"
+ ],
+ "titulos": [
+  "h1:Inbox",
+  "h2:1 · Sua caixa de entrada",
+  "h2:2 · Fila de decisão",
+  "h2:3 · Revisar e aprovar"
+ ],
+ "gerado": "2026-12-21",
+ "nota": "snapshot estrutural ESP-14; atualizar so com revisao visual registrada"
+}
