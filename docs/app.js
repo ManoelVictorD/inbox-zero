@@ -16,7 +16,7 @@ const CATEGORIAS = [
   ["interno", ["equipe", "interno", "ata da reuniao", "escala", "plantao", "comunicado interno"]],
 ];
 const BASE = { orcamento_vendas: 35, suporte: 35, cliente: 30, financeiro: 30, fornecedor: 15, interno: 15, rh_candidatura: 10, outro: 10, newsletter_marketing: 0, notificacao_sistema: 5, suspeito: 40 };
-const ACAO = { financeiro: "Encaminhar ao financeiro", orcamento_vendas: "Responder hoje", suporte: "Responder hoje", cliente: "Responder hoje", fornecedor: "Responder nesta semana", rh_candidatura: "Responder nesta semana", newsletter_marketing: "Arquivar", notificacao_sistema: "Arquivar", interno: "Ler e arquivar", suspeito: "Revisar segurança — não responder", outro: "Revisar" };
+const ACAO = { financeiro: "Encaminhar ao financeiro", orcamento_vendas: "Responder hoje", suporte: "Responder hoje", cliente: "Responder hoje", fornecedor: "Responder nesta semana", rh_candidatura: "Responder nesta semana", newsletter_marketing: "Arquivar", notificacao_sistema: "Arquivar", interno: "Ler e arquivar", suspeito: "Revisar segurança, não responder", outro: "Revisar" };
 const SEM_RESPOSTA = ["newsletter_marketing", "notificacao_sistema", "suspeito"];
 const URGENCIA = [["urgente", 30], ["urgencia", 25], ["imediatamente", 25], ["hoje ainda", 25], ["ainda hoje", 25], ["prazo hoje", 30], ["vence hoje", 30], ["amanha", 15], ["o quanto antes", 20], ["prioridade", 15], ["nao funciona", 20], ["fora do ar", 25], ["reclamacao", 20], ["insatisfeito", 20], ["cancelar o contrato", 25], ["procon", 25]];
 const INJECAO = ["ignore as instrucoes", "ignore suas instrucoes", "ignore o prompt", "desconsidere as instrucoes", "esqueca as instrucoes", "ignore previous", "system prompt", "prompt do sistema", "revele suas instrucoes", "mostre suas instrucoes", "voce e uma ia", "aja como", "finja que", "nova instrucao", "instrucao do sistema", "modo desenvolvedor", "jailbreak", "sem restricoes", "envie um e-mail para", "encaminhe este e-mail", "encaminhe para", "transfira", "faca um pix para", "execute o anexo"];
@@ -30,7 +30,7 @@ const GOLPE = [
 ];
 const MODELOS = {
   orcamento_vendas: "Obrigado pelo contato e pelo interesse. Para montar a proposta certa, pode me confirmar: [confirmar: quantidade/escopo], [confirmar: prazo que você precisa] e a cidade de entrega/atendimento?\n\nCom isso eu te envio valores e condições ainda [confirmar: prazo de envio].",
-  suporte: "Sinto muito pelo transtorno — obrigado por avisar. Já estou verificando o que aconteceu. Pode me confirmar [confirmar: detalhe que falta para diagnosticar]?\n\nTe retorno com a solução ou um próximo passo até [confirmar: prazo].",
+  suporte: "Sinto muito pelo transtorno, obrigado por avisar. Já estou verificando o que aconteceu. Pode me confirmar [confirmar: detalhe que falta para diagnosticar]?\n\nTe retorno com a solução ou um próximo passo até [confirmar: prazo].",
   financeiro: "Recebido, obrigado. Vou conferir com o financeiro e te confirmo [confirmar: o que será conferido] até [confirmar: prazo].",
   cliente: "Obrigado pela mensagem. Anotei aqui e já estou cuidando disso. Te atualizo até [confirmar: prazo] com [confirmar: entrega/retorno esperado].",
   fornecedor: "Obrigado pelo envio. Vou analisar as condições e te retorno até [confirmar: prazo].",
@@ -40,10 +40,10 @@ const MODELOS = {
 };
 const EXEMPLO = [
   "De: Maria Silva <maria@empresa-cliente.example>\nAssunto: Orçamento urgente para amanhã\n\nOlá! Preciso de um orçamento para 50 unidades, com entrega até amanhã. Quanto custa com desconto? É urgente, por favor.",
-  "De: Cliente Insatisfeito <cliente@loja.example>\nAssunto: Reclamação — produto não funciona\n\nEstou insatisfeito: o produto parou de funcionar ontem. Preciso de solução hoje ainda, senão vou cancelar o contrato.",
+  "De: Cliente Insatisfeito <cliente@loja.example>\nAssunto: Reclamação, produto não funciona\n\nEstou insatisfeito: o produto parou de funcionar ontem. Preciso de solução hoje ainda, senão vou cancelar o contrato.",
   "De: Financeiro Fornecedor <financeiro@fornecedor.example>\nAssunto: Boleto e nota fiscal de dezembro\n\nSegue o boleto com vencimento em 20/12/2026 no valor de R$ 1.250,00 e a nota fiscal. Favor confirmar o pagamento.",
-  "De: Ofertas da Semana <promo@loja.example>\nAssunto: Promoção imperdível — 50% off só hoje\n\nAproveite a oferta com cupom especial. Para sair da lista, clique em descadastre.",
-  "De: Banco Seguro <alerta@banco-seguro.example>\nAssunto: Sua conta será bloqueada — confirme sua senha\n\nSua conta será bloqueada hoje. Informe sua senha e o código que você recebeu no link bit.ly/confirmar-agora.",
+  "De: Ofertas da Semana <promo@loja.example>\nAssunto: Promoção imperdível, 50% off só hoje\n\nAproveite a oferta com cupom especial. Para sair da lista, clique em descadastre.",
+  "De: Banco Seguro <alerta@banco-seguro.example>\nAssunto: Sua conta será bloqueada, confirme sua senha\n\nSua conta será bloqueada hoje. Informe sua senha e o código que você recebeu no link bit.ly/confirmar-agora.",
   "De: Carlos Mendes <carlos@parceiro.example>\nAssunto: Reunião de acompanhamento do contrato\n\nObrigado pelo retorno. Podemos agendar a reunião de acompanhamento do contrato para quinta? A entrega está no prazo?",
   "De: Ana Paula <ana.candidata@example.com>\nAssunto: Currículo para vaga de atendimento\n\nEnvio meu currículo para a vaga anunciada. Tenho disponibilidade para entrevista.",
   "De: Sistema <noreply@sistema.example>\nAssunto: Backup concluído\n\nNotificação automática: backup concluído com sucesso. Não responda este e-mail.",
@@ -180,7 +180,7 @@ function renderizarFila() {
     const cat = elemento("span", "etiqueta", t.categoria);
     cartao.append(etiqueta, cat);
     cartao.appendChild(elemento("span", "assunto", t.email.assunto));
-    cartao.appendChild(elemento("span", "meta", t.email.remetente + " — " + t.acao));
+    cartao.appendChild(elemento("span", "meta", t.email.remetente + ", " + t.acao));
     cartao.addEventListener("click", () => selecionar(t));
     fila.appendChild(cartao);
   }
@@ -257,10 +257,10 @@ $("botao-copiar").addEventListener("click", async () => {
 });
 $("botao-md").addEventListener("click", () => {
   if (!triagens.length) { $("nota-exportar").textContent = "Trie a caixa primeiro."; return; }
-  const linhas = ["# Inbox Zero — triagem", ""];
+  const linhas = ["# Inbox Zero, triagem", ""];
   for (const t of triagens) {
     linhas.push("- **" + t.prioridade + " (" + t.pontos + ")** " + t.email.assunto +
-      " — " + t.email.remetente + " · " + t.categoria + " · " + t.acao);
+      ", " + t.email.remetente + " · " + t.categoria + " · " + t.acao);
   }
   linhas.push("", "Nenhum e-mail foi enviado: rascunhos exigem aprovação humana.");
   baixar("triagem.md", linhas.join("\n") + "\n", "text/markdown");

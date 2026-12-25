@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inbox Zero — triagem local de e-mails, sem nuvem</title>
+<title>Inbox Zero: triagem local de e-mails, sem nuvem</title>
 <meta name="description" content="Cole os e-mails da sua caixa e receba a triagem na sua máquina: categoria, prioridade explicável, alertas de golpe e injeção e rascunho de resposta para você aprovar. Nada sai do navegador e nada é enviado.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='%230B3D33'/%3E%3Ctext x='32' y='43' font-family='Verdana,sans-serif' font-weight='bold' font-size='24' fill='%23F2C572' text-anchor='middle'%3E0%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 <script src="frame-buster.js"></script>
 <link rel="stylesheet" href="elevacao-a11y.css">
-<meta property="og:title" content="Inbox Zero — triagem local de e-mails para quem toca a empresa">
-<meta property="og:description" content="Inbox Zero — triagem local de e-mails para quem toca a empresa">
+<meta property="og:title" content="Inbox Zero: triagem local de e-mails para quem toca a empresa">
+<meta property="og:description" content="Inbox Zero: triagem local de e-mails para quem toca a empresa">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 </head>
@@ -21,7 +21,7 @@
   <div class="selo" aria-hidden="true">0</div>
   <div>
     <h1>Inbox <span class="destaque">Zero</span></h1>
-    <p class="subtitulo">A caixa cheia vira fila de decisão: o que responder agora, o que arquivar e o que é golpe — triado por regras locais em pt-BR, com rascunho pronto para a sua aprovação. Nada sai desta máquina e nada é enviado sem você.</p>
+    <p class="subtitulo">A caixa cheia vira fila de decisão: o que responder agora, o que arquivar e o que é golpe, triado por regras locais em pt-BR, com rascunho pronto para a sua aprovação. Nada sai desta máquina e nada é enviado sem você.</p>
   </div>
   <div class="selo-estado">100% local · connect-src 'none'</div>
 </header>
@@ -37,7 +37,7 @@
     </div>
     <p class="nota" id="nota-entrada" role="status"></p>
     <div class="estatisticas" id="estatisticas" role="group" aria-label="Resumo da triagem"></div>
-    <p class="explicacao">Como a triagem lê: categorias do dia a dia da pequena empresa (orçamento, suporte, financeiro, cliente, fornecedor, candidatura, newsletter, notificação), urgência e prazo mencionados, valor em R$, perguntas aguardando resposta — e dois alertas que importam: <strong>golpe/phishing</strong> e <strong>instrução embutida no e-mail</strong> (prompt injection), que é tratada como dado e ignorada como comando. Cada ponto de prioridade mostra o porquê.</p>
+    <p class="explicacao">Como a triagem lê: categorias do dia a dia da pequena empresa (orçamento, suporte, financeiro, cliente, fornecedor, candidatura, newsletter, notificação), urgência e prazo mencionados, valor em R$, perguntas aguardando resposta, e dois alertas que importam: <strong>golpe/phishing</strong> e <strong>instrução embutida no e-mail</strong> (prompt injection), que é tratada como dado e ignorada como comando. Cada ponto de prioridade mostra o porquê.</p>
   </section>
 
   <section class="coluna" aria-labelledby="titulo-fila">
@@ -65,7 +65,7 @@
   <section class="coluna detalhe" aria-labelledby="titulo-detalhe">
     <h2 id="titulo-detalhe">3 · Revisar e aprovar</h2>
     <div id="detalhe"><p class="explicacao">Trie a caixa e toque num e-mail da fila para ver o porquê da prioridade, os alertas e o rascunho de resposta.</p></div>
-    <label class="rotulo" for="rascunho">Rascunho de resposta (editável — preencha os [confirmar: …])</label>
+    <label class="rotulo" for="rascunho">Rascunho de resposta (editável, preencha os [confirmar: …])</label>
     <textarea id="rascunho" rows="11" placeholder="O rascunho aparece aqui depois da triagem."></textarea>
     <label class="aprovacao"><input id="aprovado" type="checkbox"> Revisei e aprovo este rascunho (a aprovação é sua; o programa nunca envia)</label>
     <div class="acoes">
