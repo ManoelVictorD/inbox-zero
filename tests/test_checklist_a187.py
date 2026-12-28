@@ -23,9 +23,7 @@ def test_lista_de_verificacao_da_triagem():
     promocao = triar_email(
         _email("URGENTE promoção", "Oferta imperdível urgente, cupom, descadastre.")
     )
-    golpe = triar_email(
-        _email("Conta bloqueada", "Informe sua senha e o código que você recebeu.")
-    )
+    golpe = triar_email(_email("Conta bloqueada", "Informe sua senha e o código que você recebeu."))
     suporte = triar_email(
         _email("Problema", "Não funciona, parou de funcionar, preciso de suporte.")
     )

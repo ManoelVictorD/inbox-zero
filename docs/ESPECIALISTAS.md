@@ -43,18 +43,13 @@ Regras gratuitas do registro público, sem conta paga. Evidência: job
 
 ## A187 em 28/12/2026: ESP-08 a ESP-14
 
-Passada diária sobre o triagem local de e-mails colados pela pessoa usuária, base lida antes da aplicação e
-HEAD remoto conferido antes do push. ESP-08 N/A nomeado: nenhum Electron
-real neste repo, dependência nem empacotamento de desktop, molde em
-documentação não é superfície. ESP-09 N/A nomeado: nenhum firmware nem
-dispositivo neste repo, nenhuma interface de rede ou depuração de
-dispositivo para desativar. ESP-10 N/A fundamentado: CLI Python de execução curta e demonstração estática, sem caixa postal conectada nem processo residente, decisão com números próprios e gatilho em docs/SLO.md. ESP-11 N/A nomeado: busca no código
-não achou redirecionamento controlado por parâmetro ou entrada; o único
-destino de navegação programática, quando existe, é a própria página no
-frame-buster, sem destino externo vindo de entrada. ESP-12 PASSA:
-docs/BUILD-CONFIG.md novo, amarrado aos 13 workflows reais e
-às ferramentas neles presentes, com achados triados. ESP-13 PASSA:
-encarregado pelo tratamento indicado no PRIVACY.md a partir do fluxo
-real, pelo canal já existente no projeto. ESP-14 PASSA: teste novo
-baseado em lista de verificação sobre categoria, prioridade e ação sugerida da triagem, com lista e cobertura
-declaradas no próprio teste e rodando na suíte do repo.
+A triagem acontece sobre e-mail colado, sem caixa conectada e sem envio
+automático, e foi esse fluxo que guiou a passada. ESP-08 N/A: nenhum
+aplicativo desktop Electron. ESP-09 N/A: nenhum firmware. ESP-10 N/A
+fundamentado no docs/SLO.md: CLI curta e página estática não têm
+conexão para drenar, com gatilho registrado. ESP-11 N/A: nenhum
+redirecionamento nasce de parâmetro ou do conteúdo colado. Aplicado:
+docs/BUILD-CONFIG.md com as ferramentas reais do CI (ESP-12),
+encarregado indicado no PRIVACY.md sem pedir conteúdo de terceiros
+(ESP-13) e teste de lista de verificação de categoria, prioridade e
+ação sugerida (ESP-14).
