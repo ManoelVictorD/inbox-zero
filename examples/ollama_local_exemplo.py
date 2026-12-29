@@ -43,6 +43,24 @@ def validar_endereco_local(endereco: str) -> str:
     return endereco.rstrip("/")
 
 
+def validar_resposta_modelo(carga: object) -> str:
+    """ESP-21: esquema da saída do modelo antes de qualquer uso.
+
+    A resposta do serviço local só vira rascunho se for um objeto com
+    ``response`` textual não vazio e, quando presente, ``done`` booleano
+    verdadeiro. Qualquer desvio levanta ValueError nomeado, em vez de
+    deixar texto fora do esquema seguir para a revisão humana.
+    """
+    if not isinstance(carga, dict):
+        raise ValueError("resposta do modelo fora do esquema: objeto esperado")
+    texto = carga.get("response")
+    if not isinstance(texto, str) or not texto.strip():
+        raise ValueError("resposta do modelo fora do esquema: response textual esperado")
+    if "done" in carga and carga["done"] is not True:
+        raise ValueError("resposta do modelo incompleta: done diferente de verdadeiro")
+    return texto
+
+
 def pedir_rascunho(prompt: str, *, modelo: str = "llama3.1", endereco: str = ENDERECO_PADRAO) -> str:
     base = validar_endereco_local(endereco)
     dados = json.dumps({"model": modelo, "prompt": prompt, "stream": False}).encode()
@@ -53,7 +71,7 @@ def pedir_rascunho(prompt: str, *, modelo: str = "llama3.1", endereco: str = END
         method="POST",
     )
     with urllib.request.urlopen(requisicao, timeout=120) as resposta:  # noqa: S310
-        return json.loads(resposta.read())["response"]
+        return validar_resposta_modelo(json.loads(resposta.read()))
 
 
 def main() -> int:

@@ -53,3 +53,15 @@ docs/BUILD-CONFIG.md com as ferramentas reais do CI (ESP-12),
 encarregado indicado no PRIVACY.md sem pedir conteúdo de terceiros
 (ESP-13) e teste de lista de verificação de categoria, prioridade e
 ação sugerida (ESP-14).
+
+## ESP-15 a ESP-21 (2026-12-29)
+
+| Prática | Veredito | O que foi conferido ou aplicado |
+|---|---|---|
+| ESP-15 | N/A | A página de demonstração não carrega imagem raster de conteúdo: busca por img, picture e fundo não achou elemento algum, e a captura da interface mora no README. Sem imagem na página, srcset e sizes ficam sem superfície. |
+| ESP-16 | PASSA | Título único e descritivo já presente na página, nomeando triagem local de e-mails sem nuvem. |
+| ESP-17 | PASSA | A navegação abortada da QA visual e o arquivo ilegível do check-links deixaram de ser engolidos sem palavra: cada captura declara no lugar por que segue. |
+| ESP-18 | PASSA | .env.example criado com CHROME_PATH, CHROMIUM_EXECUTABLE, ESP14_ROOT e CI, sem valor real; .gitignore protegendo .env e variantes, exceção só para o exemplo. |
+| ESP-19 | PASSA | dependency-review.yml conferido: somente pull_request, fail-on-severity high, action fixada por SHA completo. |
+| ESP-20 | PASSA | Critério de chamado próprio no docs/SLO.md, preso ao vazamento de e-mail de cliente e ao rascunho que obedece ao remetente. |
+| ESP-21 | PASSA | Há serviço de modelo no exemplo opcional com Ollama local, e a resposta dele agora passa por esquema validado em código antes de virar rascunho: objeto com response textual não vazio e done verdadeiro quando presente, com teste executável cobrindo os desvios. O núcleo segue sem modelo e sem rede. |
